@@ -81,9 +81,11 @@ explicit module OpenRenderBoxCxx.ObjC {
     header "OpenRenderBox/ORBDisplayListPredicate.h"
     header "OpenRenderBox/ORBDisplayListTransform.h"
     header "OpenRenderBox/ORBDrawableStatistics.h"
+    header "OpenRenderBox/ORBImage.h"
     header "OpenRenderBox/ORBImageRenderer.h"
     header "OpenRenderBox/ORBLayer.h"
     header "OpenRenderBox/ORBLayerDelegate.h"
+    header "OpenRenderBox/ORBShader.h"
     header "../Render/Private/_ORBDisplayListContents.h"
     header "../Render/Private/_ORBDrawableDelegate.h"
     export *
