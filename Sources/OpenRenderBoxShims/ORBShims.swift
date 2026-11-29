@@ -37,6 +37,7 @@ public typealias ORBDisplayListTransform = RBDisplayListTransform
 public typealias ORBDrawingState = RBDrawingState
 public typealias ORBLayer = RBLayer
 public typealias ORBLayerDelegate = RBLayerDelegate
+public typealias ORBMeshGradientFlags = RBMeshGradientFlags
 public let __ORBPathElementArgumentCount = __RBPathElementArgumentCount
 public typealias ORBPath = RBPath
 public typealias ORBPathApplyCallback = RBPathApplyCallback
