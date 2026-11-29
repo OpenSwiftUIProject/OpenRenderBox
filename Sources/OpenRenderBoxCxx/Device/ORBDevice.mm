@@ -33,6 +33,14 @@
     return self;
 }
 
+- (void)compileShader:(ORBShader *)shader completionQueue:(dispatch_queue_t)queue handler:(void (^)(NSError *))handler {
+    if (handler) {
+        dispatch_async(queue ?: dispatch_get_main_queue(), ^{
+            handler([NSError errorWithDomain:NSCocoaErrorDomain code:NSFeatureUnsupportedError userInfo:nil]);
+        });
+    }
+}
+
 @end
 
 #endif /* ORB_OBJC_FOUNDATION */
