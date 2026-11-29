@@ -33,12 +33,23 @@
     return self;
 }
 
+@end
+
+@implementation ORBDevice (ORBShader)
+
 - (void)compileShader:(ORBShader *)shader completionQueue:(dispatch_queue_t)queue handler:(void (^)(NSError *))handler {
     if (handler) {
         dispatch_async(queue ?: dispatch_get_main_queue(), ^{
             handler([NSError errorWithDomain:NSCocoaErrorDomain code:NSFeatureUnsupportedError userInfo:nil]);
         });
     }
+}
+
+- (BOOL)compileShader:(ORBShader *)shader error:(NSError **)error {
+    if (error) {
+        *error = [NSError errorWithDomain:NSCocoaErrorDomain code:NSFeatureUnsupportedError userInfo:nil];
+    }
+    return NO;
 }
 
 @end
