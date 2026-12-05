@@ -8,7 +8,13 @@
 
 @implementation ORBDisplayListPredicate
 
-// TODO
+- (void)removeAll {}
+
+- (void)addConditionWithFillColor:(ORBColor)color colorSpace:(ORBColorSpace)colorSpace {}
+
+- (id<ORBDisplayListContents>)copyFilteredDisplayList:(id<ORBDisplayListContents>)list {
+    return list;
+}
 
 @end
 
