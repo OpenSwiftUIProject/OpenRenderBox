@@ -10,7 +10,7 @@ ORB_ASSUME_NONNULL_BEGIN
 
 ORB_EXTERN_C_BEGIN
 
-typedef enum ORBBlendMode : int32_t {
+typedef ORB_ENUM(int32_t, ORBBlendMode) {
     ORBBlendModeNormal = 0,
     ORBBlendModeMultiply = 1,
     ORBBlendModeScreen = 2,
@@ -54,7 +54,7 @@ typedef enum ORBBlendMode : int32_t {
     ORBBlendModeMinimum = 1012,
     ORBBlendModeMinimumInverse = 1013,
     ORBBlendModePassThrough = 2000,
-} ORBBlendMode;
+};
 
 ORB_EXTERN_C_END
 
