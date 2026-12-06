@@ -19,7 +19,7 @@ ORB_ASSUME_NONNULL_BEGIN
 - (void)setMeshGradientType:(uint32_t)type positions:(const float *)positions colors:(const ORBColor *)colors count:(NSUInteger)count width:(NSUInteger)width background:(ORBColor)background colorSpace:(ORBColorSpace)space flags:(uint32_t)flags NS_SWIFT_NAME(setMesh(type:positions:colors:count:width:background:colorSpace:flags:));
 - (void)setShader:(ORBShader *)shader bounds:(const CGRect *_Nullable)bounds flags:(uint32_t)flags NS_SWIFT_NAME(setShader(_:bounds:flags:));
 - (void)setORBImage:(ORBImage)image transform:(CGAffineTransform)transform interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags NS_SWIFT_NAME(setImage(_:transform:interpolation:tint:flags:));
-- (void)set9PartORBImage:(ORBImage)image transform:(CGAffineTransform)transform destinationRect:(CGRect)rect capInsets:(ORBImageCapInsets)insets repeat:(bool)repeats interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags NS_SWIFT_NAME(setSlicedImage(_:transform:destination:insets:repeats:interpolation:tint:flags:));
+- (void)set9PartORBImage:(ORBImage)image transform:(CGAffineTransform)transform destinationRect:(CGRect)rect capInsets:(ORBImageCapInsets)insets repeat:(bool)repeats interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags NS_SWIFT_NAME(set9PartImage(_:transform:destination:insets:repeats:interpolation:tint:flags:));
 - (void)setTiledORBImage:(ORBImage)image transform:(CGAffineTransform)transform sourceRect:(CGRect)source interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags NS_SWIFT_NAME(setTiledImage(_:transform:source:interpolation:tint:flags:));
 - (void)setColor:(ORBColor)color;
 - (void)concat:(CGAffineTransform)transform;

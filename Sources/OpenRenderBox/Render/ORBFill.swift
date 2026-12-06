@@ -13,7 +13,7 @@ public class ORBFill: NSObject {
     public func setShader(_ shader: ORBShader, bounds: UnsafePointer<CGRect>?, flags: UInt32) {}
 
     public func setImage(_ image: ORBImage, transform: CGAffineTransform, interpolation: Int32, tint: ORBColor, flags: UInt32) {}
-    public func setSlicedImage(
+    public func set9PartImage(
         _ image: ORBImage, transform: CGAffineTransform, destination: CGRect, insets: ORBImageCapInsets,
         repeats: Bool, interpolation: Int32, tint: ORBColor, flags: UInt32
     ) {}
