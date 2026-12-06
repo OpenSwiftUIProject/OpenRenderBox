@@ -12,11 +12,11 @@
 
 - (void)setShader:(ORBShader *)shader bounds:(const CGRect *_Nullable)bounds flags:(uint32_t)flags {}
 
-- (void)setORBImage:(ORBImage)image transform:(CGAffineTransform)transform interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
+- (void)setORBImage:(ORBImage)image transform:(CGAffineTransform)transform interpolation:(ORBInterpolationMode)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
 
-- (void)set9PartORBImage:(ORBImage)image transform:(CGAffineTransform)transform destinationRect:(CGRect)rect capInsets:(ORBImageCapInsets)insets repeat:(bool)repeats interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
+- (void)set9PartORBImage:(ORBImage)image transform:(CGAffineTransform)transform destinationRect:(CGRect)rect capInsets:(ORBImageCapInsets)insets repeat:(bool)repeats interpolation:(ORBInterpolationMode)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
 
-- (void)setTiledORBImage:(ORBImage)image transform:(CGAffineTransform)transform sourceRect:(CGRect)source interpolation:(int32_t)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
+- (void)setTiledORBImage:(ORBImage)image transform:(CGAffineTransform)transform sourceRect:(CGRect)source interpolation:(ORBInterpolationMode)interpolation tintColor:(ORBColor)tint flags:(uint32_t)flags {}
 
 - (void)setColor:(ORBColor)color {}
 

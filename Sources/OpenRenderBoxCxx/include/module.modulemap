@@ -20,6 +20,7 @@ module OpenRenderBoxCxx.C {
     header "OpenRenderBox/ORBBlendMode.h"
     header "OpenRenderBox/ORBDrawingState.h"
     header "OpenRenderBox/ORBGradientFlags.h"
+    header "OpenRenderBox/ORBInterpolationMode.h"
     header "OpenRenderBox/ORBMeshGradientFlags.h"
     header "OpenRenderBox/ORBShaderFlags.h"
     header "OpenRenderBox/ORBShapeRenderingMode.h"

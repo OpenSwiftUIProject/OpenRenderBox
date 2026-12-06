@@ -12,12 +12,12 @@ public class ORBFill: NSObject {
     public func concat(_ transform: CGAffineTransform) {}
     public func setShader(_ shader: ORBShader, bounds: UnsafePointer<CGRect>?, flags: UInt32) {}
 
-    public func setImage(_ image: ORBImage, transform: CGAffineTransform, interpolation: Int32, tint: ORBColor, flags: UInt32) {}
+    public func setImage(_ image: ORBImage, transform: CGAffineTransform, interpolation: ORBInterpolationMode, tint: ORBColor, flags: UInt32) {}
     public func set9PartImage(
         _ image: ORBImage, transform: CGAffineTransform, destination: CGRect, insets: ORBImageCapInsets,
-        repeats: Bool, interpolation: Int32, tint: ORBColor, flags: UInt32
+        repeats: Bool, interpolation: ORBInterpolationMode, tint: ORBColor, flags: UInt32
     ) {}
-    public func setTiledImage(_ image: ORBImage, transform: CGAffineTransform, source: CGRect, interpolation: Int32, tint: ORBColor, flags: UInt32) {}
+    public func setTiledImage(_ image: ORBImage, transform: CGAffineTransform, source: CGRect, interpolation: ORBInterpolationMode, tint: ORBColor, flags: UInt32) {}
 
     public func setAxial(
         start: CGPoint, end: CGPoint, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
