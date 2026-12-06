@@ -18,6 +18,13 @@ extension ORBDrawingState {
 
     public var displayList: ORBDisplayList { owner.takeUnretainedValue() }
     public var defaultColorSpace: ORBColor.ColorSpace { displayList.defaultColorSpace }
+    public var identifier: UInt32 { 0 }
+    public func setIdentifier(_ identifier: UInt32, namespace: UUID?) {}
+    public var identifierNamespace: ORBUUID { ORBUUID() }
+    public func setIdentifier(_ identifier: UInt32, in ns: ORBUUID) {}
+    public func setTransition(_ transition: ORBTransition?) {}
+    public func setAttribute(_ value: Any, forKey attribute: UInt32) {}
+    public func addAnimation(_ animation: ORBAnimation?, id: ORBUUID) {}
     public var clipBoundingBox: CGRect { .null }
 
     public func copy() -> Self {
@@ -37,10 +44,12 @@ extension ORBDrawingState {
     public func scale(x: CGFloat, y: CGFloat) {}
     public func rotate(by radians: CGFloat) {}
 
+    public func clip(shape: ORBShape, mode: UInt32) {}
     public func clip(shape: ORBShape, alpha: Float, mode: UInt32) {}
     public func draw(shape: ORBShape, fill: ORBFill, alpha: Float, blendMode: ORBBlendMode) {}
+    public func draw(contents: any ORBDisplayListContents) {}
     public func draw(contents: any ORBDisplayListContents, alpha: Float) {}
-    public func beginLayer(flags: UInt32) -> Self { self }
+    public func beginLayer(flags: ORBLayerFlags) -> Self { self }
     public func draw(layer: Self, alpha: Float, blendMode: ORBBlendMode) {}
     public func clip(layer: Self, alpha: Float, mode: UInt32) {}
 
@@ -52,11 +61,39 @@ extension ORBDrawingState {
 
     public func endCGContext() {}
 
+    public func addPredicate(_ predicate: ORBDisplayListPredicate) {}
+    public func addTransform(_ transform: ORBDisplayListTransform) {}
     public func addProjection(_ matrix: UnsafePointer<Float>) {}
-    public func addBlur(radius: CGFloat, bounds: CGRect, flags: UInt32) {}
-    public func addVariableBlur(radius: CGFloat, mask: ORBFill, bounds: CGRect, flags: UInt32) {}
+    public func addAffineTransform(_ transform: UnsafePointer<CGAffineTransform>) {}
+    public func addRotation(angle: CGFloat, anchor: CGPoint) {}
+    public func addRotation3D(
+        angle: CGFloat,
+        axisX: Float, axisY: Float, axisZ: Float,
+        anchorX: Float, anchorY: Float, anchorZ: Float,
+        perspective: CGFloat,
+        flipWidth: CGFloat
+    ) {}
+    public func addPathProjection(
+        startPoint: CGPoint,
+        endPoint: CGPoint,
+        path: ORBPath,
+        transform: UnsafePointer<CGAffineTransform>,
+        flags: UInt32
+    ) {}
+    public func addBlur(radius: CGFloat, bounds: CGRect, flags: ORBBlurFlags) {}
+    public func addVariableBlur(radius: CGFloat, mask: ORBFill, bounds: CGRect, flags: ORBBlurFlags) {}
+    public func addVariableBlurLayer(
+        layer: Self,
+        alpha: Float,
+        scale: CGFloat,
+        radius: CGFloat,
+        bounds: CGRect,
+        flags: ORBBlurFlags
+    ) {}
     public func addColorMatrix(_ matrix: UnsafePointer<Float>, flags: UInt32) {}
     public func addColorMultiply(_ color: ORBColor, flags: UInt32) {}
+    public func addAlphaMultiply(_ color: ORBColor, flags: UInt32) {}
+    public func addAlphaMultiply(_ color: ORBColor, colorSpace: ORBColor.ColorSpace, flags: UInt32) {}
     public func addHueRotation(_ radians: CGFloat, flags: UInt32) {}
     public func addSaturation(_ amount: Float, flags: UInt32) {}
     public func addBrightness(_ amount: Float, flags: UInt32) {}
@@ -65,7 +102,28 @@ extension ORBDrawingState {
     public func addGrayscale(_ amount: Float, flags: UInt32) {}
     public func addLuminanceToAlpha(flags: UInt32) {}
     public func addAlphaThreshold(min: Float, max: Float, color: ORBColor) {}
-    public func addShadow(radius: CGFloat, midpoint: Float, offset: CGSize, color: ORBColor, colorSpace: ORBColor.ColorSpace, blendMode: ORBBlendMode, flags: UInt32) {}
+    public func addAlphaGradient(
+        stopCount count: Int,
+        colors: UnsafePointer<ORBColor>,
+        locations: UnsafePointer<CGFloat>,
+        flags: ORBGradientFlags
+    ) {}
+    public func addShadow(
+        radius: CGFloat,
+        offset: CGSize,
+        color: ORBColor,
+        blendMode: ORBBlendMode,
+        flags: ORBShadowFlags
+    ) {}
+    public func addShadow(
+        radius: CGFloat,
+        midpoint: Float,
+        offset: CGSize,
+        color: ORBColor,
+        colorSpace: ORBColor.ColorSpace,
+        blendMode: ORBBlendMode,
+        flags: ORBShadowFlags
+    ) {}
     public func addShader(_ shader: ORBShader, maxSampleOffset: CGSize, bounds: UnsafePointer<CGRect>?, flags: UInt32) {}
     public func addMonochrome(amount: Float, color: ORBColor, bias: Float, flags: UInt32) {}
     public func addLuminanceCurve(_ curve: UnsafePointer<Float>, color: ORBColor, flags: UInt32) {}

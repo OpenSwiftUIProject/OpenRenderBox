@@ -8,6 +8,7 @@
 
 #include <OpenRenderBox/ORBDisplayList.h>
 #include <stdlib.h>
+#include <string.h>
 
 ORBDrawingState ORBDrawingStateInit(ORBDrawingState source) {
     CFRetain(source);
@@ -25,6 +26,26 @@ ORBDisplayList *ORBDrawingStateGetDisplayList(ORBDrawingState state) {
 ORBColorSpace ORBDrawingStateGetDefaultColorSpace(ORBDrawingState state) {
     return ORBDrawingStateGetDisplayList(state).defaultColorSpace;
 }
+
+uint32_t ORBDrawingStateGetIdentifier(ORBDrawingState state) {
+    return 0;
+}
+
+void ORBDrawingStateSetIdentifier(ORBDrawingState state, uint32_t identifier, NSUUID *ns) {}
+
+ORBUUID ORBDrawingStateGetIdentifierNamespace2(ORBDrawingState state) {
+    ORBUUID uuid;
+    memset(&uuid, 0, sizeof(uuid));
+    return uuid;
+}
+
+void ORBDrawingStateSetIdentifier2(ORBDrawingState state, uint32_t identifier, ORBUUID ns) {}
+
+void ORBDrawingStateSetTransition(ORBDrawingState state, ORBTransition *transition) {}
+
+void ORBDrawingStateSetAttribute(ORBDrawingState state, id value, uint32_t attribute) {}
+
+void ORBDrawingStateAddAnimationStyle(ORBDrawingState state, ORBAnimation *animation, ORBUUID id) {}
 
 CGAffineTransform ORBDrawingStateGetCTM(ORBDrawingState state) {
     return CGAffineTransformIdentity;
@@ -44,13 +65,21 @@ CGRect ORBDrawingStateGetClipBoundingBox(ORBDrawingState state) {
     return CGRectNull;
 }
 
+void ORBDrawingStateClipShape(ORBDrawingState state, ORBShape *shape, uint32_t mode) {
+    ORBDrawingStateClipShape2(state, shape, 1.0f, mode);
+}
+
 void ORBDrawingStateClipShape2(ORBDrawingState state, ORBShape *shape, float alpha, uint32_t mode) {}
 
 void ORBDrawingStateDrawShape(ORBDrawingState state, ORBShape *shape, ORBFill *fill, float alpha, ORBBlendMode mode) {}
 
+void ORBDrawingStateDrawDisplayList(ORBDrawingState state, id<ORBDisplayListContents> contents) {
+    ORBDrawingStateDrawDisplayList2(state, contents, 1.0f);
+}
+
 void ORBDrawingStateDrawDisplayList2(ORBDrawingState state, id<ORBDisplayListContents> contents, float alpha) {}
 
-ORBDrawingState ORBDrawingStateBeginLayer(ORBDrawingState state, uint32_t flags) {
+ORBDrawingState ORBDrawingStateBeginLayer(ORBDrawingState state, ORBLayerFlags flags) {
     return state;
 }
 
@@ -74,15 +103,33 @@ CGContextRef ORBDrawingStateBeginCGContext(ORBDrawingState state, float alpha, u
 
 void ORBDrawingStateEndCGContext(ORBDrawingState state) {}
 
+void ORBDrawingStateAddPredicateStyle(ORBDrawingState state, ORBDisplayListPredicate *predicate) {}
+
+void ORBDrawingStateAddTransformStyle(ORBDrawingState state, ORBDisplayListTransform *transform) {}
+
 void ORBDrawingStateAddProjectionStyle(ORBDrawingState state, const float *matrix) {}
 
-void ORBDrawingStateAddBlurFilter(ORBDrawingState state, CGFloat radius, CGRect bounds, uint32_t flags) {}
+void ORBDrawingStateAddAffineTransformStyle(ORBDrawingState state, const CGAffineTransform *transform) {}
 
-void ORBDrawingStateAddVariableBlurFilter(ORBDrawingState state, CGFloat radius, ORBFill *mask, CGRect bounds, uint32_t flags) {}
+void ORBDrawingStateAddRotationStyle(ORBDrawingState state, CGFloat angle, CGPoint anchor) {}
+
+void ORBDrawingStateAddRotation3DStyle(ORBDrawingState state, CGFloat angle, float axisX, float axisY, float axisZ, float anchorX, float anchorY, float anchorZ, CGFloat perspective, CGFloat flipWidth) {}
+
+void ORBDrawingStateAddPathProjectionStyle(ORBDrawingState state, CGPoint startPoint, CGPoint endPoint, ORBPath path, const CGAffineTransform *transform, uint32_t flags) {}
+
+void ORBDrawingStateAddBlurFilter(ORBDrawingState state, CGFloat radius, CGRect bounds, ORBBlurFlags flags) {}
+
+void ORBDrawingStateAddVariableBlurFilter(ORBDrawingState state, CGFloat radius, ORBFill *mask, CGRect bounds, ORBBlurFlags flags) {}
+
+void ORBDrawingStateAddVariableBlurLayer(ORBDrawingState state, ORBDrawingState layer, float alpha, CGFloat scale, CGFloat radius, CGRect bounds, ORBBlurFlags flags) {}
 
 void ORBDrawingStateAddColorMatrixFilter(ORBDrawingState state, const float *matrix, uint32_t flags) {}
 
 void ORBDrawingStateAddColorMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) {}
+
+void ORBDrawingStateAddAlphaMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) {}
+
+void ORBDrawingStateAddAlphaMultiplyFilter2(ORBDrawingState state, ORBColor color, ORBColorSpace colorSpace, uint32_t flags) {}
 
 void ORBDrawingStateAddHueRotationFilter(ORBDrawingState state, CGFloat radians, uint32_t flags) {}
 
@@ -100,7 +147,11 @@ void ORBDrawingStateAddLuminanceToAlphaFilter(ORBDrawingState state, uint32_t fl
 
 void ORBDrawingStateAddAlphaThresholdFilter(ORBDrawingState state, float minimum, float maximum, ORBColor color) {}
 
-void ORBDrawingStateAddShadowStyle3(ORBDrawingState state, CGFloat radius, float midpoint, CGSize offset, ORBColor color, ORBColorSpace space, ORBBlendMode blend, uint32_t flags) {}
+void ORBDrawingStateAddAlphaGradientFilter(ORBDrawingState state, NSInteger count, const ORBColor *colors, const CGFloat *locations, ORBGradientFlags flags) {}
+
+void ORBDrawingStateAddShadowStyle(ORBDrawingState state, CGFloat radius, CGSize offset, ORBColor color, ORBBlendMode blend, ORBShadowFlags flags) {}
+
+void ORBDrawingStateAddShadowStyle3(ORBDrawingState state, CGFloat radius, float midpoint, CGSize offset, ORBColor color, ORBColorSpace space, ORBBlendMode blend, ORBShadowFlags flags) {}
 
 void ORBDrawingStateAddShaderFilter(ORBDrawingState state, ORBShader *shader, CGSize maxSampleOffset, const CGRect *_Nullable bounds, uint32_t flags) {}
 
