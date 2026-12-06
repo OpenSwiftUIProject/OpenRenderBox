@@ -28,6 +28,8 @@ extension ORBSymbolUpdateLayer {
 
     public func draw(in state: ORBDrawingState, color: ORBColor, opacity: Float, blendMode: ORBBlendMode, flags: ORBSymbolUpdateLayerFlags) {}
 
+    public func clip(in state: ORBDrawingState, alpha: Float, mode: UInt32, flags: ORBSymbolUpdateLayerFlags) {}
+
     public func path(transform: UnsafeMutablePointer<CGAffineTransform>, flags: ORBSymbolUpdateLayerFlags) -> ORBPath {
         transform.pointee = .identity
         return .null
