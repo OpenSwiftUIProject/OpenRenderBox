@@ -26,6 +26,7 @@ public struct RenderBoxVendor: RawRepresentable, CaseIterable {
 
 public typealias ORBAnimation = RBAnimation
 public typealias ORBBlendMode = RBBlendMode
+public typealias ORBBlurFlags = RBBlurFlags
 public typealias ORBColor = RBColor
 public typealias ORBDecoderDelegate = RBDecoderDelegate
 public typealias ORBDevice = RBDevice
@@ -44,11 +45,13 @@ public typealias ORBGradientFlags = RBGradientFlags
 public typealias ORBImageCapInsets = RBImageCapInsets
 public typealias ORBLayer = RBLayer
 public typealias ORBLayerDelegate = RBLayerDelegate
+public typealias ORBLayerFlags = RBLayerFlags
 public typealias ORBMeshGradientFlags = RBMeshGradientFlags
 public typealias ORBShader = RBShader
 public typealias ORBShaderFillFlags = RBShaderFillFlags
 public typealias ORBShaderFilterFlags = RBShaderFilterFlags
 public typealias ORBShaderLibrary = RBShaderLibrary
+public typealias ORBShadowFlags = RBShadowFlags
 public typealias ORBShape = RBShape
 public typealias ORBShapeRenderingMode = RBShapeRenderingMode
 public let ORBArchiveDelegate = RBArchiveDelegate
