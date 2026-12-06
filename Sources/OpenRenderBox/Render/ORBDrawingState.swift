@@ -90,17 +90,17 @@ extension ORBDrawingState {
         bounds: CGRect,
         flags: ORBBlurFlags
     ) {}
-    public func addColorMatrix(_ matrix: UnsafePointer<Float>, flags: UInt32) {}
-    public func addColorMultiply(_ color: ORBColor, flags: UInt32) {}
-    public func addAlphaMultiply(_ color: ORBColor, flags: UInt32) {}
-    public func addAlphaMultiply(_ color: ORBColor, colorSpace: ORBColor.ColorSpace, flags: UInt32) {}
-    public func addHueRotation(_ radians: CGFloat, flags: UInt32) {}
-    public func addSaturation(_ amount: Float, flags: UInt32) {}
-    public func addBrightness(_ amount: Float, flags: UInt32) {}
-    public func addContrast(_ amount: Float, flags: UInt32) {}
-    public func addColorInvert(_ amount: Float, flags: UInt32) {}
-    public func addGrayscale(_ amount: Float, flags: UInt32) {}
-    public func addLuminanceToAlpha(flags: UInt32) {}
+    public func addColorMatrix(_ matrix: UnsafePointer<Float>, flags: ORBColorFilterFlags) {}
+    public func addColorMultiply(_ color: ORBColor, flags: ORBColorFilterFlags) {}
+    public func addAlphaMultiply(_ color: ORBColor, flags: ORBColorFilterFlags) {}
+    public func addAlphaMultiply(_ color: ORBColor, colorSpace: ORBColor.ColorSpace, flags: ORBColorFilterFlags) {}
+    public func addHueRotation(_ radians: CGFloat, flags: ORBColorFilterFlags) {}
+    public func addSaturation(_ amount: Float, flags: ORBColorFilterFlags) {}
+    public func addBrightness(_ amount: Float, flags: ORBColorFilterFlags) {}
+    public func addContrast(_ amount: Float, flags: ORBColorFilterFlags) {}
+    public func addColorInvert(_ amount: Float, flags: ORBColorFilterFlags) {}
+    public func addGrayscale(_ amount: Float, flags: ORBColorFilterFlags) {}
+    public func addLuminanceToAlpha(flags: ORBColorFilterFlags) {}
     public func addAlphaThreshold(min: Float, max: Float, color: ORBColor) {}
     public func addAlphaGradient(
         stopCount count: Int,
@@ -124,9 +124,9 @@ extension ORBDrawingState {
         blendMode: ORBBlendMode,
         flags: ORBShadowFlags
     ) {}
-    public func addShader(_ shader: ORBShader, maxSampleOffset: CGSize, bounds: UnsafePointer<CGRect>?, flags: UInt32) {}
-    public func addMonochrome(amount: Float, color: ORBColor, bias: Float, flags: UInt32) {}
-    public func addLuminanceCurve(_ curve: UnsafePointer<Float>, color: ORBColor, flags: UInt32) {}
-    public func addColorCurves(_ curves: UnsafePointer<Float>, flags: UInt32) {}
+    public func addShader(_ shader: ORBShader, maxSampleOffset: CGSize, bounds: UnsafePointer<CGRect>?, flags: ORBShaderFilterFlags) {}
+    public func addMonochrome(amount: Float, color: ORBColor, bias: Float, flags: ORBColorFilterFlags) {}
+    public func addLuminanceCurve(_ curve: UnsafePointer<Float>, color: ORBColor, flags: ORBColorFilterFlags) {}
+    public func addColorCurves(_ curves: UnsafePointer<Float>, flags: ORBColorFilterFlags) {}
 }
 #endif

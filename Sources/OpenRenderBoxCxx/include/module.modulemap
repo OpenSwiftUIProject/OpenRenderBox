@@ -19,6 +19,7 @@ module OpenRenderBoxCxx.C {
     header "OpenRenderBox/ORBPathStorage.h"
     header "OpenRenderBox/ORBBlendMode.h"
     header "OpenRenderBox/ORBBlurFlags.h"
+    header "OpenRenderBox/ORBColorFilterFlags.h"
     header "OpenRenderBox/ORBDrawingState.h"
     header "OpenRenderBox/ORBGradientFlags.h"
     header "OpenRenderBox/ORBInterpolationMode.h"

@@ -2,6 +2,7 @@
 #include <OpenRenderBox/ORBBlendMode.h>
 #include <OpenRenderBox/ORBBlurFlags.h>
 #include <OpenRenderBox/ORBColor.h>
+#include <OpenRenderBox/ORBColorFilterFlags.h>
 #include <OpenRenderBox/ORBColorMode.h>
 #include <OpenRenderBox/ORBColorSpace.h>
 #include <OpenRenderBox/ORBDrawingState.h>

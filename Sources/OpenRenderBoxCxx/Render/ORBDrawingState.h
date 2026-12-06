@@ -8,9 +8,11 @@
 #include <OpenRenderBox/ORBBlendMode.h>
 #include <OpenRenderBox/ORBBlurFlags.h>
 #include <OpenRenderBox/ORBColor.h>
+#include <OpenRenderBox/ORBColorFilterFlags.h>
 #include <OpenRenderBox/ORBGradientFlags.h>
 #include <OpenRenderBox/ORBLayerFlags.h>
 #include <OpenRenderBox/ORBPath.h>
+#include <OpenRenderBox/ORBShaderFlags.h>
 #include <OpenRenderBox/ORBShadowFlags.h>
 #include <OpenRenderBox/ORBUUID.h>
 
@@ -72,26 +74,26 @@ ORB_EXPORT void ORBDrawingStateAddPathProjectionStyle(ORBDrawingState state, CGP
 ORB_EXPORT void ORBDrawingStateAddBlurFilter(ORBDrawingState state, CGFloat radius, CGRect bounds, ORBBlurFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addBlur(self:radius:bounds:flags:));
 ORB_EXPORT void ORBDrawingStateAddVariableBlurFilter(ORBDrawingState state, CGFloat radius, ORBFill *mask, CGRect bounds, ORBBlurFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addVariableBlur(self:radius:mask:bounds:flags:));
 ORB_EXPORT void ORBDrawingStateAddVariableBlurLayer(ORBDrawingState state, ORBDrawingState layer, float alpha, CGFloat scale, CGFloat radius, CGRect bounds, ORBBlurFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addVariableBlurLayer(self:layer:alpha:scale:radius:bounds:flags:));
-ORB_EXPORT void ORBDrawingStateAddColorMatrixFilter(ORBDrawingState state, const float *matrix, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addColorMatrix(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddColorMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addColorMultiply(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddAlphaMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addAlphaMultiply(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddAlphaMultiplyFilter2(ORBDrawingState state, ORBColor color, ORBColorSpace colorSpace, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addAlphaMultiply(self:_:colorSpace:flags:));
-ORB_EXPORT void ORBDrawingStateAddHueRotationFilter(ORBDrawingState state, CGFloat radians, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addHueRotation(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddSaturationFilter(ORBDrawingState state, float amount, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addSaturation(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddBrightnessFilter(ORBDrawingState state, float amount, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addBrightness(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddContrastFilter(ORBDrawingState state, float amount, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addContrast(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddColorInvertFilter(ORBDrawingState state, float amount, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addColorInvert(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddGrayscaleFilter(ORBDrawingState state, float amount, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addGrayscale(self:_:flags:));
-ORB_EXPORT void ORBDrawingStateAddLuminanceToAlphaFilter(ORBDrawingState state, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addLuminanceToAlpha(self:flags:));
+ORB_EXPORT void ORBDrawingStateAddColorMatrixFilter(ORBDrawingState state, const float *matrix, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addColorMatrix(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddColorMultiplyFilter(ORBDrawingState state, ORBColor color, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addColorMultiply(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddAlphaMultiplyFilter(ORBDrawingState state, ORBColor color, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addAlphaMultiply(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddAlphaMultiplyFilter2(ORBDrawingState state, ORBColor color, ORBColorSpace colorSpace, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addAlphaMultiply(self:_:colorSpace:flags:));
+ORB_EXPORT void ORBDrawingStateAddHueRotationFilter(ORBDrawingState state, CGFloat radians, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addHueRotation(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddSaturationFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addSaturation(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddBrightnessFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addBrightness(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddContrastFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addContrast(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddColorInvertFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addColorInvert(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddGrayscaleFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addGrayscale(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddLuminanceToAlphaFilter(ORBDrawingState state, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addLuminanceToAlpha(self:flags:));
 ORB_EXPORT void ORBDrawingStateAddAlphaThresholdFilter(ORBDrawingState state, float minimum, float maximum, ORBColor color) ORB_SWIFT_NAME(ORBDrawingState.addAlphaThreshold(self:min:max:color:));
 ORB_EXPORT void ORBDrawingStateAddAlphaGradientFilter(ORBDrawingState state, NSInteger count, const ORBColor *colors, const CGFloat *locations, ORBGradientFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addAlphaGradient(self:stopCount:colors:locations:flags:));
 ORB_EXPORT void ORBDrawingStateAddShadowStyle(ORBDrawingState state, CGFloat radius, CGSize offset, ORBColor color, ORBBlendMode blend, ORBShadowFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addShadow(self:radius:offset:color:blendMode:flags:));
 ORB_EXPORT void ORBDrawingStateAddShadowStyle3(ORBDrawingState state, CGFloat radius, float midpoint, CGSize offset, ORBColor color, ORBColorSpace space, ORBBlendMode blend, ORBShadowFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addShadow(self:radius:midpoint:offset:color:colorSpace:blendMode:flags:));
 
-ORB_EXPORT void ORBDrawingStateAddShaderFilter(ORBDrawingState state, ORBShader *shader, CGSize maxSampleOffset, const CGRect *_Nullable bounds, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addShader(self:_:maxSampleOffset:bounds:flags:));
-ORB_EXPORT void ORBDrawingStateAddColorMonochromeFilter(ORBDrawingState state, float amount, ORBColor color, float bias, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addMonochrome(self:amount:color:bias:flags:));
-ORB_EXPORT void ORBDrawingStateAddLuminanceCurveFilter(ORBDrawingState state, const float *curve, ORBColor color, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addLuminanceCurve(self:_:color:flags:));
-ORB_EXPORT void ORBDrawingStateAddRGBACurvesFilter(ORBDrawingState state, const float *curves, uint32_t flags) ORB_SWIFT_NAME(ORBDrawingState.addColorCurves(self:_:flags:));
+ORB_EXPORT void ORBDrawingStateAddShaderFilter(ORBDrawingState state, ORBShader *shader, CGSize maxSampleOffset, const CGRect *_Nullable bounds, ORBShaderFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addShader(self:_:maxSampleOffset:bounds:flags:));
+ORB_EXPORT void ORBDrawingStateAddColorMonochromeFilter(ORBDrawingState state, float amount, ORBColor color, float bias, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addMonochrome(self:amount:color:bias:flags:));
+ORB_EXPORT void ORBDrawingStateAddLuminanceCurveFilter(ORBDrawingState state, const float *curve, ORBColor color, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addLuminanceCurve(self:_:color:flags:));
+ORB_EXPORT void ORBDrawingStateAddRGBACurvesFilter(ORBDrawingState state, const float *curves, ORBColorFilterFlags flags) ORB_SWIFT_NAME(ORBDrawingState.addColorCurves(self:_:flags:));
 
 ORB_EXTERN_C_END
 #endif

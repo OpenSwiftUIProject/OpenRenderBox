@@ -28,6 +28,7 @@ public typealias ORBAnimation = RBAnimation
 public typealias ORBBlendMode = RBBlendMode
 public typealias ORBBlurFlags = RBBlurFlags
 public typealias ORBColor = RBColor
+public typealias ORBColorFilterFlags = RBColorFilterFlags
 public typealias ORBDecoderDelegate = RBDecoderDelegate
 public typealias ORBDevice = RBDevice
 public typealias ORBDisplayList = RBDisplayList

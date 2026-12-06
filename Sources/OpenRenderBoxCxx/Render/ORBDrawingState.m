@@ -123,27 +123,27 @@ void ORBDrawingStateAddVariableBlurFilter(ORBDrawingState state, CGFloat radius,
 
 void ORBDrawingStateAddVariableBlurLayer(ORBDrawingState state, ORBDrawingState layer, float alpha, CGFloat scale, CGFloat radius, CGRect bounds, ORBBlurFlags flags) {}
 
-void ORBDrawingStateAddColorMatrixFilter(ORBDrawingState state, const float *matrix, uint32_t flags) {}
+void ORBDrawingStateAddColorMatrixFilter(ORBDrawingState state, const float *matrix, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddColorMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) {}
+void ORBDrawingStateAddColorMultiplyFilter(ORBDrawingState state, ORBColor color, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddAlphaMultiplyFilter(ORBDrawingState state, ORBColor color, uint32_t flags) {}
+void ORBDrawingStateAddAlphaMultiplyFilter(ORBDrawingState state, ORBColor color, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddAlphaMultiplyFilter2(ORBDrawingState state, ORBColor color, ORBColorSpace colorSpace, uint32_t flags) {}
+void ORBDrawingStateAddAlphaMultiplyFilter2(ORBDrawingState state, ORBColor color, ORBColorSpace colorSpace, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddHueRotationFilter(ORBDrawingState state, CGFloat radians, uint32_t flags) {}
+void ORBDrawingStateAddHueRotationFilter(ORBDrawingState state, CGFloat radians, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddSaturationFilter(ORBDrawingState state, float amount, uint32_t flags) {}
+void ORBDrawingStateAddSaturationFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddBrightnessFilter(ORBDrawingState state, float amount, uint32_t flags) {}
+void ORBDrawingStateAddBrightnessFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddContrastFilter(ORBDrawingState state, float amount, uint32_t flags) {}
+void ORBDrawingStateAddContrastFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddColorInvertFilter(ORBDrawingState state, float amount, uint32_t flags) {}
+void ORBDrawingStateAddColorInvertFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddGrayscaleFilter(ORBDrawingState state, float amount, uint32_t flags) {}
+void ORBDrawingStateAddGrayscaleFilter(ORBDrawingState state, float amount, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddLuminanceToAlphaFilter(ORBDrawingState state, uint32_t flags) {}
+void ORBDrawingStateAddLuminanceToAlphaFilter(ORBDrawingState state, ORBColorFilterFlags flags) {}
 
 void ORBDrawingStateAddAlphaThresholdFilter(ORBDrawingState state, float minimum, float maximum, ORBColor color) {}
 
@@ -153,12 +153,12 @@ void ORBDrawingStateAddShadowStyle(ORBDrawingState state, CGFloat radius, CGSize
 
 void ORBDrawingStateAddShadowStyle3(ORBDrawingState state, CGFloat radius, float midpoint, CGSize offset, ORBColor color, ORBColorSpace space, ORBBlendMode blend, ORBShadowFlags flags) {}
 
-void ORBDrawingStateAddShaderFilter(ORBDrawingState state, ORBShader *shader, CGSize maxSampleOffset, const CGRect *_Nullable bounds, uint32_t flags) {}
+void ORBDrawingStateAddShaderFilter(ORBDrawingState state, ORBShader *shader, CGSize maxSampleOffset, const CGRect *_Nullable bounds, ORBShaderFilterFlags flags) {}
 
-void ORBDrawingStateAddColorMonochromeFilter(ORBDrawingState state, float amount, ORBColor color, float bias, uint32_t flags) {}
+void ORBDrawingStateAddColorMonochromeFilter(ORBDrawingState state, float amount, ORBColor color, float bias, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddLuminanceCurveFilter(ORBDrawingState state, const float *curve, ORBColor color, uint32_t flags) {}
+void ORBDrawingStateAddLuminanceCurveFilter(ORBDrawingState state, const float *curve, ORBColor color, ORBColorFilterFlags flags) {}
 
-void ORBDrawingStateAddRGBACurvesFilter(ORBDrawingState state, const float *curves, uint32_t flags) {}
+void ORBDrawingStateAddRGBACurvesFilter(ORBDrawingState state, const float *curves, ORBColorFilterFlags flags) {}
 
 #endif /* ORB_OBJC_FOUNDATION */
