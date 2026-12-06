@@ -22,6 +22,7 @@ module OpenRenderBoxCxx.C {
     header "OpenRenderBox/ORBGradientFlags.h"
     header "OpenRenderBox/ORBMeshGradientFlags.h"
     header "OpenRenderBox/ORBShaderFlags.h"
+    header "OpenRenderBox/ORBShapeRenderingMode.h"
     header "OpenRenderBox/ORBSymbolRenderingMode.h"
     header "OpenRenderBox/ORBUUID.h"
     header "OpenRenderBox/ORBVersion.h"

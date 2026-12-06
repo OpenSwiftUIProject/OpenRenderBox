@@ -10,6 +10,7 @@
 #include <OpenRenderBox/ORBPathCallbacks.h>
 #include <OpenRenderBox/ORBPathStorage.h>
 #include <OpenRenderBox/ORBShaderFlags.h>
+#include <OpenRenderBox/ORBShapeRenderingMode.h>
 #include <OpenRenderBox/ORBSwiftSupport.h>
 #include <OpenRenderBox/ORBSymbolAnimation.h>
 #include <OpenRenderBox/ORBSymbolRenderingMode.h>

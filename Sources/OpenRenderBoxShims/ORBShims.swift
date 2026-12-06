@@ -49,6 +49,7 @@ public typealias ORBShaderFillFlags = RBShaderFillFlags
 public typealias ORBShaderFilterFlags = RBShaderFilterFlags
 public typealias ORBShaderLibrary = RBShaderLibrary
 public typealias ORBShape = RBShape
+public typealias ORBShapeRenderingMode = RBShapeRenderingMode
 public let ORBArchiveDelegate = RBArchiveDelegate
 public let __ORBPathElementArgumentCount = __RBPathElementArgumentCount
 public typealias ORBPath = RBPath
