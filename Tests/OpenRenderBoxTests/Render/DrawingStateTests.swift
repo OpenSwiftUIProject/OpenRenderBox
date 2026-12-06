@@ -18,9 +18,9 @@ struct DrawingStateTests {
 
         #expect(owner != nil)
         #expect(state.displayList === owner)
-        let layer = state.beginLayer(flags: 0)
+        let layer = state.beginLayer(flags: [])
         let context = layer.beginCGContext(alpha: 1, flags: 0)
         withExtendedLifetime(context) { layer.endCGContext() }
-        state.draw(layer: layer, alpha: 1, blendMode: .init(rawValue: 0))
+        state.draw(layer: layer, alpha: 1, blendMode: .normal)
     }
 }
