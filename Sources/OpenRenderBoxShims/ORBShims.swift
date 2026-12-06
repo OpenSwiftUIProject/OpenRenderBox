@@ -39,6 +39,7 @@ public typealias ORBDrawingState = RBDrawingState
 public typealias ORBEncoderDelegate = RBEncoderDelegate
 public typealias ORBFill = RBFill
 public typealias ORBImage = RBImage
+public typealias ORBGradientFlags = RBGradientFlags
 public typealias ORBImageCapInsets = RBImageCapInsets
 public typealias ORBLayer = RBLayer
 public typealias ORBLayerDelegate = RBLayerDelegate

@@ -22,15 +22,15 @@
 
 - (void)concat:(CGAffineTransform)transform {}
 
-- (void)setAxialGradientStartPoint:(CGPoint)start endPoint:(CGPoint)end stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags {}
+- (void)setAxialGradientStartPoint:(CGPoint)start endPoint:(CGPoint)end stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(ORBGradientFlags)flags {}
 
-- (void)setRadialGradientCenter:(CGPoint)center startRadius:(CGFloat)start endRadius:(CGFloat)end stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags {}
+- (void)setRadialGradientCenter:(CGPoint)center startRadius:(CGFloat)start endRadius:(CGFloat)end stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(ORBGradientFlags)flags {}
 
-- (void)setRadialGradientStartCenter:(CGPoint)start startRadius:(CGFloat)startRadius endCenter:(CGPoint)end endRadius:(CGFloat)endRadius stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags {}
+- (void)setRadialGradientStartCenter:(CGPoint)start startRadius:(CGFloat)startRadius endCenter:(CGPoint)end endRadius:(CGFloat)endRadius stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(ORBGradientFlags)flags {}
 
-- (void)setConicGradientCenter:(CGPoint)center angle:(CGFloat)angle stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags {}
+- (void)setConicGradientCenter:(CGPoint)center angle:(CGFloat)angle stopCount:(NSInteger)count colors:(const ORBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(ORBGradientFlags)flags {}
 
-- (void)setAngularGradientCenter:(CGPoint)center startAngle:(CGFloat)start endAngle:(CGFloat)end stopCount:(NSInteger)count colors:(const ORBColor *)colors colorSpace:(ORBColorSpace)space locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags {}
+- (void)setAngularGradientCenter:(CGPoint)center startAngle:(CGFloat)start endAngle:(CGFloat)end stopCount:(NSInteger)count colors:(const ORBColor *)colors colorSpace:(ORBColorSpace)space locations:(const CGFloat *_Nullable)locations flags:(ORBGradientFlags)flags {}
 
 @end
 

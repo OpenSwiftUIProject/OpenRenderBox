@@ -4,6 +4,7 @@
 #include <OpenRenderBox/ORBColorMode.h>
 #include <OpenRenderBox/ORBColorSpace.h>
 #include <OpenRenderBox/ORBDrawingState.h>
+#include <OpenRenderBox/ORBGradientFlags.h>
 #include <OpenRenderBox/ORBMeshGradientFlags.h>
 #include <OpenRenderBox/ORBPath.h>
 #include <OpenRenderBox/ORBPathCallbacks.h>

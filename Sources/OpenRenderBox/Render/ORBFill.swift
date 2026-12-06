@@ -20,21 +20,21 @@ public class ORBFill: NSObject {
     public func setTiledImage(_ image: ORBImage, transform: CGAffineTransform, source: CGRect, interpolation: Int32, tint: ORBColor, flags: UInt32) {}
 
     public func setAxial(
-        start: CGPoint, end: CGPoint, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: UInt32
+        start: CGPoint, end: CGPoint, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
     ) {}
     public func setRadial(
-        center: CGPoint, start: CGFloat, end: CGFloat, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: UInt32
+        center: CGPoint, start: CGFloat, end: CGFloat, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
     ) {}
     public func setRadial(
         start: CGPoint, startRadius: CGFloat, end: CGPoint, endRadius: CGFloat, count: Int,
-        colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: UInt32
+        colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
     ) {}
     public func setConic(
-        center: CGPoint, angle: CGFloat, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: UInt32
+        center: CGPoint, angle: CGFloat, count: Int, colors: UnsafePointer<ORBColor>, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
     ) {}
     public func setAngular(
         center: CGPoint, start: CGFloat, end: CGFloat, count: Int, colors: UnsafePointer<ORBColor>,
-        colorSpace: ORBColor.ColorSpace, locations: UnsafePointer<CGFloat>?, flags: UInt32
+        colorSpace: ORBColor.ColorSpace, locations: UnsafePointer<CGFloat>?, flags: ORBGradientFlags
     ) {}
     public func setMesh(
         type: UInt32, positions: UnsafePointer<Float>, colors: UnsafePointer<ORBColor>, count: UInt, width: UInt,
