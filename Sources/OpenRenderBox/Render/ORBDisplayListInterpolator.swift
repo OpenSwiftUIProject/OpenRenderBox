@@ -6,6 +6,7 @@
 #if !canImport(ObjectiveC)
 public import Foundation
 public import OpenCoreGraphicsShims
+public import OpenRenderBoxCxx
 
 public class ORBDisplayListInterpolator: NSObject {
     // MARK: - Properties
@@ -37,6 +38,8 @@ public class ORBDisplayListInterpolator: NSObject {
     }
 
     // MARK: - Methods
+
+    public func draw(in state: ORBDrawingState, by fraction: Float) {}
 
     public func boundingRect(withProgress progress: Float) -> CGRect {
         _openRenderBoxUnimplementedFailure()

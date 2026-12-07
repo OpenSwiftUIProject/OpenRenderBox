@@ -8,16 +8,12 @@ public import Foundation
 public class ORBDisplayListPredicate: NSObject {
     public var invertsResult: Bool = false
 
-    public func removeAll() {
-        _openRenderBoxUnimplementedFailure()
-    }
+    public func removeAll() {}
 
-    public func addCondition(withFill color: ORBColor, colorSpace: ORBColor.ColorSpace) {
-        _openRenderBoxUnimplementedFailure()
-    }
+    public func addCondition(withFill color: ORBColor, colorSpace: ORBColor.ColorSpace) {}
 
     public func copyFilteredDisplayList(_ list: any ORBDisplayListContents) -> any ORBDisplayListContents {
-        _openRenderBoxUnimplementedFailure()
+        list
     }
 }
 #endif

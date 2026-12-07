@@ -58,7 +58,7 @@ public class ORBAnimation: NSObject, NSCopying {
         _openRenderBoxUnimplementedFailure()
     }
 
-    public func addSampledFunction(withDuration duration: Double, count: UInt64, values: UnsafePointer<Float>) {
+    public func addSampledFunction(withDuration duration: Double, count: Int, values: UnsafePointer<Float>) {
         _openRenderBoxUnimplementedFailure()
     }
 

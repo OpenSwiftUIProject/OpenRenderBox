@@ -14,7 +14,7 @@ public final class ORBDisplayList: NSObject, ORBDisplayListContents {
     // MARK: - Properties
 
     public var state: ORBDrawingState {
-        _openRenderBoxUnimplementedFailure()
+        ORBDrawingState(borrowing: self)
     }
 
     public var linearColors: Bool = false
@@ -52,12 +52,10 @@ public final class ORBDisplayList: NSObject, ORBDisplayListContents {
     // MARK: - ORBDisplayListContents
 
     public func isEmpty() -> Bool {
-        _openRenderBoxUnimplementedFailure()
+        true
     }
 
-    public func render(in context: CGContext, options: Any?) {
-        _openRenderBoxUnimplementedFailure()
-    }
+    public func render(in context: CGContext, options: Any?) {}
 
     // MARK: - Cache & State
 
@@ -106,16 +104,14 @@ public final class ORBDisplayList: NSObject, ORBDisplayListContents {
     // MARK: - CG Context
 
     public func beginCGContext(withAlpha alpha: Float) -> CGContext {
-        _openRenderBoxUnimplementedFailure()
+        beginCGContext(withAlpha: alpha, flags: 0)
     }
 
     public func beginCGContext(withAlpha alpha: Float, flags: UInt32) -> CGContext {
-        _openRenderBoxUnimplementedFailure()
+        CGContext()
     }
 
-    public func endCGContext() {
-        _openRenderBoxUnimplementedFailure()
-    }
+    public func endCGContext() {}
 
     // MARK: - Layer
 
@@ -160,7 +156,7 @@ public final class ORBDisplayList: NSObject, ORBDisplayListContents {
     // MARK: - Contents
 
     public func moveContents() -> any ORBDisplayListContents {
-        _openRenderBoxUnimplementedFailure()
+        ORBDisplayList()
     }
 
     public func setIdentifier(_ identifier: UInt32, namespace ns: UUID?) {

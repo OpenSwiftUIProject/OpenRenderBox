@@ -27,5 +27,6 @@ ORBPath ORBSymbolUpdateLayerPath(ORBSymbolUpdateLayer layer, CGAffineTransform *
     return ORBPathNull;
 }
 void ORBSymbolUpdateLayerDraw(ORBSymbolUpdateLayer layer, ORBDrawingState state, ORBColor color, float opacity, ORBBlendMode blendMode, ORBSymbolUpdateLayerFlags flags) {}
+void ORBSymbolUpdateLayerClip(ORBSymbolUpdateLayer layer, ORBDrawingState state, float alpha, uint32_t mode, ORBSymbolUpdateLayerFlags flags) {}
 
 #endif /* ORB_OBJC_FOUNDATION */
