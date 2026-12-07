@@ -48,9 +48,23 @@
 #include <OpenRenderBox/ORBSwiftSupport.h>
 #include <OpenRenderBox/ORBTargetConditionals.h>
 
+// TODO: Define ORB_ENUM, ORB_OPTIONS, and related macros directly instead of
+// forwarding to CF_* so behavior does not depend on platform CoreFoundation headers.
 #define ORB_ENUM CF_ENUM
 #define ORB_CLOSED_ENUM CF_CLOSED_ENUM
+// On Darwin, ClangImporter only recognizes the C++ anonymous-enum OptionSet
+// expansion when it originates from a macro literally named `CF_OPTIONS` or
+// `NS_OPTIONS`, so Darwin must forward `ORB_OPTIONS` to `CF_OPTIONS`.
+// On non-Darwin platforms, swift-corelibs-foundation expands `CF_OPTIONS` to
+// `_type _name; enum ... : _type` in C++ mode, which imports `_name` as a raw
+// integer typealias under `.interoperabilityMode(.Cxx)` and breaks cross-module
+// deserialization with non-C++-interop Swift targets; use the named `flag_enum`
+// form there so C and C++ modes import the same OptionSet type.
+#if !ORB_TARGET_OS_DARWIN && (__cplusplus) && __CF_ENUM_FIXED_IS_AVAILABLE
+#define ORB_OPTIONS(_type, _name) int __ORB_OPTIONS_ ## _name; enum __CF_OPTIONS_ATTRIBUTES _name : _type; typedef enum _name _name; enum _name : _type
+#else
 #define ORB_OPTIONS CF_OPTIONS
+#endif
 #define ORB_EXTERN_C_BEGIN CF_EXTERN_C_BEGIN
 #define ORB_EXTERN_C_END CF_EXTERN_C_END
 #define ORB_ASSUME_NONNULL_BEGIN CF_ASSUME_NONNULL_BEGIN
