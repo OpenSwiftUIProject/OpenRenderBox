@@ -8,7 +8,7 @@
 
 @implementation ORBDisplayListInterpolator
 
-- (void)drawInState:(void *)state by:(float)by {}
+- (void)drawInState:(ORBDrawingState)state by:(float)by {}
 
 @end
 

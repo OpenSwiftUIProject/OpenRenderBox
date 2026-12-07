@@ -9,6 +9,7 @@
 #if ORB_OBJC_FOUNDATION
 
 #include <OpenRenderBox/ORBDisplayListContents.h>
+#include <OpenRenderBox/ORBDrawingState.h>
 #include <Foundation/Foundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 
@@ -28,7 +29,7 @@ ORB_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithFrom:(id<ORBDisplayListContents>)from to:(id<ORBDisplayListContents>)to options:(nullable NSDictionary *)options;
 - (id)copyWithZone:(nullable NSZone *)zone;
-- (void)drawInState:(void *)state by:(float)by;
+- (void)drawInState:(ORBDrawingState)state by:(float)by;
 - (CGRect)boundingRectWithProgress:(float)progress;
 - (nullable id<ORBDisplayListContents>)contentsWithProgress:(float)progress;
 - (nullable id<ORBDisplayListContents>)copyContentsWithProgress:(float)progress;
