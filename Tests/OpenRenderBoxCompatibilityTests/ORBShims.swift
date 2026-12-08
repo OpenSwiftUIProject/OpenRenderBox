@@ -11,6 +11,7 @@ public typealias ORBDevice = RBDevice
 public typealias ORBDisplayList = RBDisplayList
 public typealias ORBDisplayListContents = RBDisplayListContents
 public typealias ORBDisplayListInterpolator = RBDisplayListInterpolator
+public typealias ORBDisplayListInterpolatorOptionKey = RBDisplayListInterpolatorOptionKey
 public typealias ORBLayer = RBLayer
 public typealias ORBLayerDelegate = RBLayerDelegate
 public let __ORBPathElementArgumentCount = __RBPathElementArgumentCount

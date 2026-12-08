@@ -34,6 +34,7 @@ public typealias ORBDevice = RBDevice
 public typealias ORBDisplayList = RBDisplayList
 public typealias ORBDisplayListContents = RBDisplayListContents
 public typealias ORBDisplayListInterpolator = RBDisplayListInterpolator
+public typealias ORBDisplayListInterpolatorOptionKey = RBDisplayListInterpolatorOptionKey
 public typealias ORBDisplayListPredicate = RBDisplayListPredicate
 public typealias ORBDisplayListRenderKey = RBDisplayListRenderKey
 public typealias ORBDisplayListTransform = RBDisplayListTransform
