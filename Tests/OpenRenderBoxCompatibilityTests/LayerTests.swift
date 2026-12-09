@@ -67,6 +67,36 @@ struct LayerTests {
         _ = layer.isDrawableAvailable
         _ = layer.statistics
     }
+
+    @Test
+    func testDisplayWithBoundsAndDrawInDisplayList() {
+        final class TestLayer: ORBLayer {
+            var drawnDisplayList: ORBDisplayList?
+
+            override func draw(inDisplayList list: ORBDisplayList) {
+                drawnDisplayList = list
+            }
+        }
+
+        let layer = TestLayer()
+        layer.device = ORBDevice.sharedDefault()
+        layer.bounds = CGRect(x: 0, y: 0, width: 16, height: 16)
+        layer.layerDidBecomeVisible(true)
+
+        var callbackInvoked = false
+        let displayed = layer.display(withBounds: layer.bounds) { list in
+            callbackInvoked = true
+            #expect(list.isEmpty())
+        }
+        if ORBDevice.isSupported() {
+            #expect(displayed)
+            #expect(callbackInvoked)
+        }
+
+        let manualList = ORBDisplayList()
+        layer.draw(inDisplayList: manualList)
+        #expect(layer.drawnDisplayList === manualList)
+    }
 }
 
 #endif

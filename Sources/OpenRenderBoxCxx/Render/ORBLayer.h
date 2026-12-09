@@ -4,13 +4,12 @@
 
 #pragma once
 
-#include <OpenRenderBox/ORBColorMode.h>
 #include <OpenRenderBox/ORBBase.h>
+#include <OpenRenderBox/ORBColor.h>
+#include <OpenRenderBox/ORBColorMode.h>
 
 #if ORB_OBJC_FOUNDATION
 
-#include <OpenRenderBox/ORBColor.h>
-#include <OpenRenderBox/ORBColorMode.h>
 #include <OpenRenderBox/ORBDevice.h>
 #include <OpenRenderBox/ORBDrawableStatistics.h>
 #include <OpenRenderBox/ORBDisplayList.h>
@@ -47,7 +46,6 @@ ORB_ASSUME_NONNULL_BEGIN
 + (nullable id)defaultValueForKey:(NSString *)key;
 
 /* instance methods */
-- (void)dealloc;
 - (instancetype)init;
 - (nullable instancetype)initWithCoder:(NSCoder *)coder;
 - (void)display;
@@ -65,8 +63,8 @@ ORB_ASSUME_NONNULL_BEGIN
 - (void)_moveSubsurface:(void *)subsurface;
 - (BOOL)_willMoveSubsurface:(unsigned int)subsurface;
 - (void)copyImageInRect:(CGRect)rect options:(nullable id)options completionQueue:(nullable id)queue handler:(nullable id /* block */)handler;
-- (BOOL)displayWithBounds:(CGRect)bounds callback:(nullable id /* block */)callback;
-- (void)drawInDisplayList:(nullable ORBDisplayList *)list;
+- (BOOL)displayWithBounds:(CGRect)bounds callback:(void (ORB_NOESCAPE ^)(ORBDisplayList *list))callback;
+- (void)drawInDisplayList:(ORBDisplayList *)list ORB_SWIFT_NAME(draw(inDisplayList:));
 - (void)resetStatistics:(NSUInteger)statistics alpha:(double)alpha;
 - (void)waitUntilAsyncRenderingCompleted;
 

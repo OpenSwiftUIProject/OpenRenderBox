@@ -42,6 +42,12 @@
 #define ORB_CONSTEXPR
 #endif
 
+#if __has_attribute(noescape)
+#define ORB_NOESCAPE __attribute__((noescape))
+#else
+#define ORB_NOESCAPE
+#endif
+
 #include <CoreFoundation/CoreFoundation.h>
 #include <stdint.h>
 #include <stdbool.h>
