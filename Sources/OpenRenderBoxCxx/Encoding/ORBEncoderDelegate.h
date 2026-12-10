@@ -12,8 +12,11 @@
 #if ORB_OBJC_FOUNDATION
 
 #include <OpenRenderBox/ORBEncoderSet.h>
+#include <OpenRenderBox/ORBImage.h>
 #include <Foundation/Foundation.h>
 #include <CoreGraphics/CoreGraphics.h>
+
+@class ORBShaderLibrary;
 
 ORB_ASSUME_NONNULL_BEGIN
 
@@ -25,13 +28,12 @@ ORB_ASSUME_NONNULL_BEGIN
 
 @property (readonly, nonatomic) ORBEncoderSet *encoderSet;
 
-// TODO: data type
-- (nullable NSData *)encodedShaderLibraryData:(nullable NSData *)data error:(NSError *_Nullable *_Nullable)error;
+- (nullable NSData *)encodedShaderLibraryData:(ORBShaderLibrary *)library error:(NSError *_Nullable *_Nullable)error;
 - (nullable NSData *)encodedMetadata;
 - (nullable NSData *)encodedCGFontData:(CGFontRef)data error:(NSError *_Nullable *_Nullable)error;
 - (nullable NSData *)encodedFontData:(nullable NSData *)data cgFont:(CGFontRef)font error:(NSError *_Nullable *_Nullable)error;
 - (nullable NSData *)encodedFontSubsetData:(nullable NSData *)data cgFont:(CGFontRef)font error:(NSError *_Nullable *_Nullable)error;
-- (nullable NSData *)encodedImageData:(const void *)data error:(NSError *_Nullable *_Nullable)error;
+- (nullable NSData *)encodedImageData:(ORBImage)image error:(NSError *_Nullable *_Nullable)error;
 - (BOOL)shouldEncodeFontSubset:(CGFontRef)subset;
 
 @end
