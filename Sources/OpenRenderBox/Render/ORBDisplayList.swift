@@ -25,10 +25,7 @@ public final class ORBDisplayList: NSObject, ORBDisplayListContents {
 
     public private(set) var clipBoundingBox: CGRect = .zero
 
-    public var CTM: CGAffineTransform {
-        get { _openRenderBoxUnimplementedFailure() }
-        set { _openRenderBoxUnimplementedFailure() }
-    }
+    public var CTM: CGAffineTransform = .identity
 
     public private(set) var identifier: UInt32 = 0
     public private(set) var identifierNamespace: UUID?
