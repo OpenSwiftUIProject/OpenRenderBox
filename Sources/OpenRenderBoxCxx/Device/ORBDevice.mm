@@ -33,6 +33,24 @@
     return self;
 }
 
+- (CGImageRef)renderImageInRect:(CGRect)rect
+                       options:(NSDictionary<ORBImageRendererProperty, id> *)options
+                      renderer:(void (ORB_NOESCAPE ^)(ORBDisplayList *))renderer {
+    return [[ORBNullDevice sharedDevice] renderImageInRect:rect options:options renderer:renderer];
+}
+
+- (void)renderImageInRect:(CGRect)rect
+                  options:(NSDictionary<ORBImageRendererProperty, id> *)options
+                 renderer:(void (ORB_NOESCAPE ^)(ORBDisplayList *))renderer
+          completionQueue:(dispatch_queue_t)queue
+                  handler:(void (^)(CGImageRef _Nullable))handler {
+    [[ORBNullDevice sharedDevice] renderImageInRect:rect
+                                           options:options
+                                          renderer:renderer
+                                   completionQueue:queue
+                                           handler:handler];
+}
+
 @end
 
 @implementation ORBDevice (ORBShader)
