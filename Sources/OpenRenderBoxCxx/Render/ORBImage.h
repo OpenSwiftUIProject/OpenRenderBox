@@ -10,10 +10,18 @@
 #import <IOSurface/IOSurfaceRef.h>
 
 ORB_ASSUME_NONNULL_BEGIN
+ORB_IMPLICIT_BRIDGING_ENABLED
 ORB_EXTERN_C_BEGIN
 
+typedef ORB_ENUM(int32_t, ORBImageType) {
+    ORBImageTypeCGImage = 0,
+    ORBImageTypeIOSurface = 1,
+    ORBImageTypeRBSurface = 2,
+    ORBImageTypeMTLTexture = 4,
+};
+
 typedef struct {
-    int32_t type;
+    ORBImageType type;
     void *_Nullable data;
 } ORBImage;
 
@@ -27,6 +35,9 @@ ORB_EXPORT CGAffineTransform ORBTiledImageTransform(CGSize pixelSize, CGFloat sc
 ORB_EXPORT ORBImage ORBImageMakeCGImage(CGImageRef image) ORB_SWIFT_NAME(ORBImage.init(_:));
 ORB_EXPORT ORBImage ORBImageMakeIOSurface(IOSurfaceRef surface) ORB_SWIFT_NAME(ORBImage.init(surface:));
 
+ORB_EXPORT CGImageRef _Nullable ORBImageCopyCGImage(ORBImage image) CF_RETURNS_RETAINED ORB_SWIFT_NAME(ORBImage.copyCGImage(self:));
+
 ORB_EXTERN_C_END
+ORB_IMPLICIT_BRIDGING_DISABLED
 ORB_ASSUME_NONNULL_END
 #endif
